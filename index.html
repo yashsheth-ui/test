@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="calculator">
+      <div class="display">
+        <div class="history" id="history"></div>
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btn-basic" onclick="setMode('basic')">Basic</button>
+        <button class="mode-btn" id="btn-scientific" onclick="setMode('scientific')">Scientific</button>
+      </div>
+
+      <div class="buttons" id="buttons-basic">
+        <!-- Row 1 -->
+        <button class="btn btn-secondary span-2" onclick="clearAll()">AC</button>
+        <button class="btn btn-secondary" onclick="toggleSign()">+/−</button>
+        <button class="btn btn-secondary" onclick="percent()">%</button>
+        <button class="btn btn-operator" onclick="inputOp('÷')">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn" onclick="inputNum('7')">7</button>
+        <button class="btn" onclick="inputNum('8')">8</button>
+        <button class="btn" onclick="inputNum('9')">9</button>
+        <button class="btn btn-operator" onclick="inputOp('×')">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn" onclick="inputNum('4')">4</button>
+        <button class="btn" onclick="inputNum('5')">5</button>
+        <button class="btn" onclick="inputNum('6')">6</button>
+        <button class="btn btn-operator" onclick="inputOp('−')">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn" onclick="inputNum('1')">1</button>
+        <button class="btn" onclick="inputNum('2')">2</button>
+        <button class="btn" onclick="inputNum('3')">3</button>
+        <button class="btn btn-operator" onclick="inputOp('+')">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn span-2" onclick="inputNum('0')">0</button>
+        <button class="btn" onclick="inputDot()">.</button>
+        <button class="btn btn-equals" onclick="calculate()">=</button>
+      </div>
+
+      <div class="buttons hidden" id="buttons-scientific">
+        <!-- Row 1 -->
+        <button class="btn btn-secondary" onclick="clearAll()">AC</button>
+        <button class="btn btn-secondary" onclick="deleteLast()">⌫</button>
+        <button class="btn btn-secondary" onclick="inputConstant('π')">π</button>
+        <button class="btn btn-secondary" onclick="inputConstant('e')">e</button>
+        <button class="btn btn-operator" onclick="inputOp('÷')">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn-fn" onclick="inputFn('sin')">sin</button>
+        <button class="btn btn-fn" onclick="inputFn('cos')">cos</button>
+        <button class="btn btn-fn" onclick="inputFn('tan')">tan</button>
+        <button class="btn btn-fn" onclick="inputFn('log')">log</button>
+        <button class="btn btn-operator" onclick="inputOp('×')">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn-fn" onclick="inputFn('asin')">sin⁻¹</button>
+        <button class="btn btn-fn" onclick="inputFn('acos')">cos⁻¹</button>
+        <button class="btn btn-fn" onclick="inputFn('atan')">tan⁻¹</button>
+        <button class="btn btn-fn" onclick="inputFn('ln')">ln</button>
+        <button class="btn btn-operator" onclick="inputOp('−')">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-fn" onclick="inputFn('√')">√</button>
+        <button class="btn btn-fn" onclick="inputFn('x²')">x²</button>
+        <button class="btn btn-fn" onclick="inputFn('x³')">x³</button>
+        <button class="btn btn-fn" onclick="inputFn('xʸ')">xʸ</button>
+        <button class="btn btn-operator" onclick="inputOp('+')">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn-fn" onclick="inputFn('1/x')">1/x</button>
+        <button class="btn btn-fn" onclick="inputFn('n!')">n!</button>
+        <button class="btn" onclick="inputNum('(')"> ( </button>
+        <button class="btn" onclick="inputNum(')')"> ) </button>
+        <button class="btn btn-equals" onclick="calculate()">=</button>
+
+        <!-- Row 6 -->
+        <button class="btn" onclick="inputNum('7')">7</button>
+        <button class="btn" onclick="inputNum('8')">8</button>
+        <button class="btn" onclick="inputNum('9')">9</button>
+        <button class="btn" onclick="inputNum('4')">4</button>
+        <button class="btn" onclick="toggleSign()">+/−</button>
+
+        <!-- Row 7 -->
+        <button class="btn" onclick="inputNum('5')">5</button>
+        <button class="btn" onclick="inputNum('6')">6</button>
+        <button class="btn" onclick="inputNum('1')">1</button>
+        <button class="btn" onclick="inputNum('2')">2</button>
+        <button class="btn" onclick="inputNum('3')">3</button>
+
+        <!-- Row 8 -->
+        <button class="btn span-2" onclick="inputNum('0')">0</button>
+        <button class="btn" onclick="inputDot()">.</button>
+        <button class="btn btn-secondary" onclick="percent()">%</button>
+        <button class="btn btn-secondary" onclick="inputFn('abs')">|x|</button>
+      </div>
+
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
