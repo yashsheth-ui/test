@@ -1,0 +1,8 @@
+version: 3
+inheritance: false
+reviews:
+  behavior:
+    profile: assertive
+  auto_review:
+    enabled: true
+    drafts: false
